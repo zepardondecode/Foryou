@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ayin ♡</title>
+
+<link rel="icon" href="https://files.catbox.moe/9t6aej.jpg">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:url('https://files.catbox.moe/qfeuhl.jpg') center center/cover fixed;
+min-height:100vh;
+overflow-x:hidden;
+color:#fff;
+position:relative;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+linear-gradient(
+rgba(0,0,0,.65),
+rgba(0,0,0,.65)
+);
+backdrop-filter:blur(2px);
+z-index:-2;
+}
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background:
+repeating-linear-gradient(
+0deg,
+transparent 0px,
+transparent 2px,
+rgba(255,255,255,.02) 3px
+);
+z-index:-1;
+}
+
+.container{
+width:92%;
+max-width:420px;
+margin:auto;
+padding:20px 0 50px;
+}
+
+.hero{
+border:3px solid #fff;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(4px);
+padding:25px;
+margin-top:25px;
+position:relative;
+box-shadow:
+0 0 20px rgba(255,255,255,.15);
+animation:fadeUp 1.2s ease;
+}
+
+.manga-label{
+position:absolute;
+top:-15px;
+left:15px;
+background:#fff;
+color:#000;
+padding:4px 12px;
+font-size:.75rem;
+font-weight:700;
+letter-spacing:2px;
+}
+
+.title{
+font-family:'Cinzel',serif;
+font-size:2rem;
+text-align:center;
+margin-bottom:15px;
+letter-spacing:2px;
+}
+
+.subtitle{
+text-align:center;
+opacity:.9;
+line-height:1.7;
+}
+
+.panel{
+margin-top:25px;
+background:rgba(0,0,0,.55);
+border:2px solid #fff;
+padding:20px;
+animation:fadeUp 1.5s ease;
+}
+
+.panel-title{
+font-family:'Cinzel',serif;
+font-size:1.1rem;
+margin-bottom:12px;
+letter-spacing:1px;
+}
+
+.quote{
+line-height:1.9;
+font-size:.95rem;
+}
+
+.music-btn{
+width:100%;
+padding:14px;
+border:none;
+background:#fff;
+color:#000;
+font-weight:700;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+margin-top:15px;
+}
+
+.music-btn:hover{
+transform:scale(1.03);
+}
+
+.heart-btn{
+width:100%;
+margin-top:15px;
+padding:14px;
+background:transparent;
+border:2px solid #fff;
+color:#fff;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+.heart-btn:hover{
+background:#fff;
+color:#000;
+}
+
+.counter{
+margin-top:15px;
+text-align:center;
+font-size:1.1rem;
+}
+
+.message-box{
+margin-top:25px;
+background:#fff;
+color:#000;
+padding:20px;
+border-left:8px solid #000;
+position:relative;
+transform:rotate(-1deg);
+}
+
+.message-box::before{
+content:"❤";
+position:absolute;
+top:-12px;
+right:15px;
+font-size:1.4rem;
+}
+
+.footer{
+text-align:center;
+margin-top:30px;
+opacity:.8;
+font-size:.8rem;
+}
+
+.floating{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+animation:floatUp 4s linear forwards;
+z-index:999;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-250px) scale(1.6);
+opacity:0;
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+<source src="https://files.catbox.moe/tyfkjk.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="hero">
+
+<div class="manga-label">
+CONFESSION ARC
+</div>
+
+<h1 class="title">
+AYIN
+</h1>
+
+<p class="subtitle">
+Di antara ribuan halaman kehidupan,
+namamu adalah panel favorit yang selalu ingin kulihat kembali.
+</p>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-title">
+✦ My Feelings
+</div>
+
+<p class="quote">
+Jika suatu hari semua warna menghilang dari dunia,
+aku rasa aku masih bisa menemukan kebahagiaan,
+selama aku masih dapat melihat senyummu.
+
+Kau hadir seperti adegan yang tidak pernah direncanakan,
+tetapi justru menjadi bagian terbaik dari cerita.
+</p>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Putar / Hentikan Backsound
+</button>
+
+<button class="heart-btn" onclick="sendLove()">
+❤ Kirim Rasa Sayang
+</button>
+
+<div class="counter">
+Love Sent :
+<span id="loveCount">0</span>
+</div>
+
+</div>
+
+<div class="message-box">
+
+<b>Untuk Ayin</b>
+
+<br><br>
+
+"Aku tidak tahu bagaimana akhir cerita ini akan ditulis.
+Tetapi jika aku boleh memilih satu karakter yang selalu berada di sisiku,
+maka aku akan terus memilihmu, lagi dan lagi."
+
+<br><br>
+
+"Mungkin aku bukan tokoh utama yang sempurna,
+namun perasaanku padamu adalah bagian paling jujur dari seluruh cerita ini."
+
+</div>
+
+<div class="panel">
+
+<div class="panel-title">
+✦ Anime Romance Scene
+</div>
+
+<p class="quote">
+Saat malam menjadi sunyi dan dunia mulai tertidur,
+aku masih memikirkan satu hal yang sama:
+
+Bagaimana seseorang bisa membuat hari-hari biasa
+terasa begitu berarti hanya dengan kehadirannya.
+
+Dan orang itu adalah kamu,
+Ayin.
+</p>
+
+</div>
+
+<div class="footer">
+Developed by Zepar
+</div>
+
+</div>
+
+<script>
+
+const bgm = document.getElementById("bgm");
+let playing = false;
+
+function toggleMusic(){
+
+if(!playing){
+bgm.play();
+playing = true;
+}else{
+bgm.pause();
+playing = false;
+}
+
+}
+
+let count = 0;
+
+function sendLove(){
+
+count++;
+document.getElementById("loveCount").innerText = count;
+
+for(let i=0;i<12;i++){
+
+const heart = document.createElement("div");
+
+heart.className = "floating";
+heart.innerHTML = "❤";
+
+heart.style.left =
+(Math.random()*100)+"vw";
+
+heart.style.bottom = "0px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+
+}
+
+document.addEventListener("click",function(e){
+
+const spark=document.createElement("div");
+
+spark.className="floating";
+spark.innerHTML="♡";
+
+spark.style.left=e.pageX+"px";
+spark.style.top=e.pageY+"px";
+
+document.body.appendChild(spark);
+
+setTimeout(()=>{
+spark.remove();
+},4000);
+
+});
+
+</script>
+
+</body>
+</html>
